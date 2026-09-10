@@ -1,0 +1,28 @@
+# Production (Canlı) Ortam Özel Değerleri
+replicaCount: 3
+
+appConfig:
+  environment: "production"
+  logLevel: "warn"
+  bannerMessage: "CANLI ÜRETİM SİSTEMİ - v2.1.0"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: ecommerce.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi

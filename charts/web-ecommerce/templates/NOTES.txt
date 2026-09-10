@@ -1,0 +1,10 @@
+================================================================================
+🎉 {{ include "web-ecommerce.fullname" . }} Başarıyla Dağıtıldı!
+================================================================================
+Ortam     : {{ .Values.appConfig.environment }}
+Sürüm     : {{ .Chart.AppVersion }}
+Pod Sayısı: {{ .Values.replicaCount }}
+
+Durumu izlemek için:
+  kubectl get pods -l {{ include "web-ecommerce.selectorLabels" . | replace ": " "=" }}
+================================================================================

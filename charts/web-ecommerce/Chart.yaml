@@ -1,0 +1,9 @@
+apiVersion: v2
+name: web-ecommerce
+description: Kurumsal E-Ticaret Helm Paketi
+type: application
+version: 1.0.0
+appVersion: "2.1.0"
+maintainers:
+  - name: DevOps Team
+    email: contact@devops-practitioner.org
