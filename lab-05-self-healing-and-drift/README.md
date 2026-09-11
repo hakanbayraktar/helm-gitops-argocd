@@ -4,8 +4,6 @@
 |---|---|---|---|
 | İleri Düzey | 35 Dakika | `kubectl`, `git`, `argocd` | Yok |
 
-[LAB-GOP-03.zip](LAB-GOP-03.zip)
-
 ## Amaç
 - GitOps felsefesindeki "Git tek gerçeklik kaynağıdır" (Single Source of Truth) ilkesini doğrulamak.
 - Küme üzerinde yetkisiz veya doğrudan elle yapılan değişiklikleri (`kubectl edit`, `kubectl scale`, `kubectl delete`) simüle etmek.

@@ -4,8 +4,6 @@
 |---|---|---|---|
 | Orta Düzey | 35 Dakika | `helm`, `tar` | Yok |
 
-[LAB-HLM-02.zip](LAB-HLM-02.zip)
-
 ## Amaç
 - Helm şablonlarının sentaks ve mantıksal kurallarını `helm lint` aracıyla statik analize tabi tutmak.
 - Kubernetes API doğrulamasını `--dry-run --debug` ile gerçekleştirmek.

@@ -4,8 +4,6 @@
 |---|---|---|---|
 | Orta Düzey | 40 Dakika | `kubectl`, `argocd`, `curl` | 8080 (Web UI) |
 
-[LAB-GOP-01.zip](LAB-GOP-01.zip)
-
 ## Amaç
 - GitOps prensiplerini ve Argo CD mimarisini (Git = Single Source of Truth) kavramak.
 - Kubernetes kümesi içine resmi Argo CD denetleyicilerini ve web arayüzünü kurmak.

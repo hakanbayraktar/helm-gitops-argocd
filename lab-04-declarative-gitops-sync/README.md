@@ -4,8 +4,6 @@
 |---|---|---|---|
 | İleri Düzey | 45 Dakika | `kubectl`, `argocd`, `helm` | Yok |
 
-[LAB-GOP-02.zip](LAB-GOP-02.zip)
-
 ## Amaç
 - Web UI üzerinden manuel işlem yapmak yerine, GitOps kaynaklarını deklaratif Kubernetes CRD (`Application`) olarak yönetmek.
 - Tek bir Helm Chart deposundan parametre dosyaları (`values-staging.yaml`, `values-production.yaml`) ile iki farklı ortama (Staging ve Production) otomatik dağıtım sağlamak.

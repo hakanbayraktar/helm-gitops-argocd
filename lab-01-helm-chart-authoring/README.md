@@ -4,8 +4,6 @@
 |---|---|---|---|
 | Orta Düzey | 40 Dakika | `helm`, `kubectl`, `go-template` | Yok |
 
-[LAB-HLM-01.zip](LAB-HLM-01.zip)
-
 ## Amaç
 - Statik Kubernetes YAML dosyalarını parametrik, yeniden kullanılabilir Helm şablonlarına dönüştürmek.
 - Standart Helm dizin hiyerarşisini (`Chart.yaml`, `values.yaml`, `templates/`, `_helpers.tpl`) anlamak.
