@@ -44,7 +44,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitlab.com/devops-practitioner-labs/helm-gitops-argocd.git
+    repoURL: https://github.com/hakanbayraktar/helm-gitops-argocd.git
     targetRevision: main
     path: charts/web-ecommerce
     helm:

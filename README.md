@@ -5,7 +5,7 @@ Bu depo, modern Kubernetes ortamlarında paketleme standardı olan **Helm (v3)**
 ## Mimari ve Müfredat Akışı
 
 ```text
-[ Geliştirici / DevOps ] ──> [ Helm Chart (Author Tier) ] ──> [ GitLab Deposu ]
+[ Geliştirici / DevOps ] ──> [ Helm Chart (Author Tier) ] ──> [ GitHub Deposu ]
                                                                      │
                                     ┌────────────────────────────────┘
                                     ▼
