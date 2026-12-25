@@ -23,7 +23,7 @@ Bu depo, modern Kubernetes ortamlarında paketleme standardı olan **Helm (v3)**
 |---|---|---|---|
 | **LAB-HLM-01** | Helm Chart Mimarisi ve Paket Geliştirme | [`lab-01-helm-chart-authoring/`](lab-01-helm-chart-authoring/README.md) | Go Templates, `_helpers.tpl`, `values.yaml` |
 | **LAB-HLM-02** | Helm Chart Doğrulama ve Paketleme | [`lab-02-helm-lint-and-packaging/`](lab-02-helm-lint-and-packaging/README.md) | `helm lint`, `helm template`, `helm package` |
-| **LAB-GOP-01** | Argo CD Kurulumu ve GitOps Mimarisi | [`lab-03-argocd-installation-setup/`](lab-03-argocd-installation-setup/README.md) | Argo CD controller, Server, Web UI erişimi |
+| **LAB-GOP-01** | Argo CD Kurulumu ve GitOps Mimarisi (sunucu testi yapılmadı) | [`lab-03-argocd-installation-setup/`](lab-03-argocd-installation-setup/README.md) | Argo CD controller, Server, Web UI erişimi |
 | **LAB-GOP-02** | Deklaratif Application CRD ile Dağıtım | [`lab-04-declarative-gitops-sync/`](lab-04-declarative-gitops-sync/README.md) | Staging & Prod ortamları, Automated Sync |
 | **LAB-GOP-03** | GitOps Self-Healing ve Drift Yönetimi | [`lab-05-self-healing-and-drift/`](lab-05-self-healing-and-drift/README.md) | OutOfSync tespiti, otomatik düzeltme |
 
