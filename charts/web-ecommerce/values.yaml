@@ -24,9 +24,8 @@ service:
 
 ingress:
   enabled: false
-  className: "nginx"
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+  className: "traefik"
+  annotations: {}
   hosts:
     - host: ecommerce.local
       paths:

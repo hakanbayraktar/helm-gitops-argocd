@@ -2,7 +2,7 @@
 
 | Seviye | Tahmini Süre | Profil / Araçlar | Açık Portlar |
 |---|---|---|---|
-| İleri Düzey | 45 Dakika | `kubectl`, `argocd`, `helm` | Yok |
+| İleri Düzey | 45 Dakika | `kubectl`, `helm`, Traefik chart `42.4.0` | 18082 (Argo CD arayüzü) |
 
 ## Amaç
 - Web UI üzerinden manuel işlem yapmak yerine, GitOps kaynaklarını deklaratif Kubernetes CRD (`Application`) olarak yönetmek.
@@ -74,31 +74,77 @@ Uygulamayı devreye alın:
 kubectl apply -f gitops/app-staging.yaml
 ```
 
-### 3. Production Application Tanımının Uygulanması
+### 3. Ingress Controller Kurulumu
+
+Production ortamında bir `Ingress` vardır. Ingress Controller yoksa adresi boş kalır ve Argo CD uygulamayı `Progressing` gösterir.
+
+```bash
+helm repo add traefik https://traefik.github.io/charts
+```
+
+```bash
+helm repo update traefik
+```
+
+```bash
+helm upgrade --install traefik traefik/traefik --version 42.4.0 --namespace traefik --create-namespace --set service.spec.type=ClusterIP --set providers.kubernetesIngress.publishedService.enabled=false --set providers.kubernetesIngress.ingressEndpoint.ip=127.0.0.1 --set providers.kubernetesCRD.enabled=false --skip-crds --wait
+```
+
+Çıktının sonunda `traefik ... has been deployed successfully` görünür.
+
+### 4. Production Application Tanımının Uygulanması
 Production ortamı için hazırlanmış manifestoyu devreye alın:
 
 ```bash
 kubectl apply -f gitops/app-production.yaml
 ```
 
-### 4. Senkronizasyon Durumunun İzlenmesi
-Argo CD'nin Git deposunu çekip (fetch) kümede kaynakları oluşturduğunu izleyin:
+`finalizer` ile ilgili `Warning` satırı beklenen bir uyarıdır.
+
+### 5. Senkronizasyon Durumunun İzlenmesi
+Argo CD Git deposunu çekip kaynakları oluşturur. İki uygulamanın da hazır olmasını bekleyin:
+
+```bash
+kubectl wait --for=jsonpath='{.status.sync.status}'=Synced application/web-ecommerce-staging application/web-ecommerce-production -n argocd --timeout=300s
+```
+
+```bash
+kubectl wait --for=jsonpath='{.status.health.status}'=Healthy application/web-ecommerce-staging application/web-ecommerce-production -n argocd --timeout=300s
+```
 
 ```bash
 kubectl get applications.argoproj.io -n argocd
 ```
 
-Namespace bazında oluşan Pod ve Servisleri listeleyin:
+İki satırda da `Synced` ve `Healthy` görünür.
+
+Staging kaynaklarını listeleyin; 1 Pod `Running` olur:
 
 ```bash
 kubectl get pods,svc -n staging
+```
+
+Production kaynaklarını listeleyin; 3 Pod `Running` olur, Ingress'in `ADDRESS` sütunu `127.0.0.1` gösterir:
+
+```bash
 kubectl get pods,svc,ingress -n production
 ```
 
-## Doğal Doğrulama ve Beklenen Sonuç
-1. `kubectl get applications.argoproj.io -n argocd` komutunda her iki uygulamanın `SYNC STATUS: Synced` ve `HEALTH STATUS: Healthy` olduğunu görmek.
-2. `staging` namespace'inde 1 podun `Running` olması.
-3. `production` namespace'inde 3 podun `Running` olması ve `ingress` tanımının bulunması.
+Ingress üzerinden bir istek gönderin; çıktı `200` olur:
+
+```bash
+kubectl run curl-test -n production --attach --rm --restart=Never --quiet --image=curlimages/curl:8.24.0 --command -- curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: ecommerce.local' http://traefik.traefik.svc
+```
+
+### 6. Arayüzde Görme
+
+LAB-GOP-01'in 4. adımıyla arayüzü açın ve girin. **Applications** sayfasında iki kartta da `Healthy` ve `Synced` yazar. `web-ecommerce-staging` kartına (1) tıklayın.
+
+![Applications listesi](images/01-applications.png)
+
+Kaynak ağacı açılır. Üstte uygulamanın durumu (1), ağaçta Argo CD'nin kurduğu Deployment (2) görünür.
+
+![Staging kaynak ağacı](images/02-staging-agac.png)
 
 ## Temizlik
 
@@ -110,6 +156,20 @@ kubectl delete -f gitops/app-staging.yaml -f gitops/app-production.yaml
 
 ```bash
 kubectl delete -f gitops/namespace.yaml
+```
+
+Traefik'i kaldırın:
+
+```bash
+helm uninstall traefik -n traefik
+```
+
+```bash
+kubectl delete namespace traefik
+```
+
+```bash
+helm repo remove traefik
 ```
 
 Argo CD'yi kaldırmak için LAB-GOP-01'in Temizlik bölümünü uygulayın.

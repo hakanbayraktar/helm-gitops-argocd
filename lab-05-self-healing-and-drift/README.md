@@ -2,7 +2,7 @@
 
 | Seviye | Tahmini Süre | Profil / Araçlar | Açık Portlar |
 |---|---|---|---|
-| İleri Düzey | 35 Dakika | `kubectl`, `git`, `argocd` | Yok |
+| İleri Düzey | 35 Dakika | `kubectl`, `git` | 18082 (Argo CD arayüzü) |
 
 ## Amaç
 - GitOps felsefesindeki "Git tek gerçeklik kaynağıdır" (Single Source of Truth) ilkesini doğrulamak.
@@ -40,8 +40,12 @@ Staging ortamındaki pod sayısını kontrol edin:
 
 ```bash
 kubectl get deployment web-ecommerce-staging -n staging
+```
+
+```bash
 kubectl get pods -n staging
 ```
+
 Pod sayısının `1` olduğu görülmelidir.
 
 ### 2. Canlı Kümeye Müdahale (Drift Oluşturma)
@@ -58,14 +62,26 @@ kubectl get deployment web-ecommerce-staging -n staging -w
 ```
 
 ### 3. Self-Healing Davranışının Gözlemlenmesi
-Komut çıktısında şunlar gerçekleşecektir:
-1. Deployment önce kısa süreliğine `5` replikaya çıkar.
-2. Argo CD döngüsü kümedeki durum ile Git deposundaki `replicaCount: 1` durumunun uyuşmadığını (`OutOfSync`) saptar.
-3. `selfHeal: true` kuralı gereğince Argo CD hemen Kubernetes API'sine müdahale ederek replikayı tekrar `1` değerine çeker.
-4. Fazlalık olan 4 pod `Terminating` durumuna geçer ve silinir.
+`READY` sütunu kısa süre `1/5` olur, birkaç saniye içinde `1/1` değerine döner. Argo CD, Git'teki `replicaCount: 1` ile cluster'ın uyuşmadığını (`OutOfSync`) görür ve `selfHeal: true` olduğu için eski sayıyı geri yazar. Komut çok hızlı çalıştırıldıysa `1/5` satırını kaçırabilirsiniz. İzlemeyi `Ctrl+C` ile durdurun.
+
+Argo CD'nin yaptığı işi olaylardan okuyun:
+
+```bash
+kubectl get events -n argocd --field-selector involvedObject.name=web-ecommerce-staging
+```
+
+`Synced -> OutOfSync`, `Initiated automated sync` ve `OutOfSync -> Synced` satırları görünür.
+
+Aynı kayıtlar arayüzde de vardır. LAB-GOP-01'in 4. adımıyla arayüzü açın, `web-ecommerce-staging` uygulamasına girin ve **DETAILS** düğmesine (1) basın.
+
+![DETAILS düğmesi](images/01-details.png)
+
+**EVENTS** sekmesine (2) tıklayın. Listede sapma (3), otomatik sync'in başlaması (4) ve yeniden eşitlenme (5) alttan üste doğru sıralanır.
+
+![Self-heal olayları](images/02-events.png)
 
 ### 4. Git Üzerinden Yasal Güncelleme Yapma (GitOps Akışı)
-Durumu gerçekten 2 replikaya çıkarmak istiyorsanız yapılması gereken doğru işlem:
+Kalıcı değişiklik Git'ten yapılır. `hakanbayraktar` reposuna yazma yetkiniz olmadığı için önce repoyu GitHub'da kendi hesabınıza fork edin, fork'unuzu clone'layın, `gitops/app-staging.yaml` içindeki `repoURL` değerini fork adresinizle değiştirip dosyayı `kubectl apply -f gitops/app-staging.yaml` ile uygulayın. Sonra fork'unuzda:
 
 1. `charts/web-ecommerce/values-staging.yaml` dosyasını açın.
 2. `replicaCount: 1` değerini `replicaCount: 2` olarak güncelleyin.
@@ -78,7 +94,7 @@ Durumu gerçekten 2 replikaya çıkarmak istiyorsanız yapılması gereken doğr
 
 ## Doğal Doğrulama ve Beklenen Sonuç
 1. `kubectl scale --replicas=5` yapıldıktan kısa bir süre sonra Deployment'ın kendiliğinden `1` replikaya düştüğünün görülmesi.
-2. Argo CD loglarında veya etkinliklerinde otomatik geri döndürme (`reconciliation`) kaydının oluşması.
+2. Argo CD olaylarında otomatik geri döndürme (`reconciliation`) kaydının oluşması.
 
 ## Temizlik
 
@@ -90,6 +106,20 @@ kubectl delete -f gitops/app-staging.yaml -f gitops/app-production.yaml
 
 ```bash
 kubectl delete -f gitops/namespace.yaml
+```
+
+LAB-GOP-02'de kurduğunuz Traefik'i kaldırın:
+
+```bash
+helm uninstall traefik -n traefik
+```
+
+```bash
+kubectl delete namespace traefik
+```
+
+```bash
+helm repo remove traefik
 ```
 
 Argo CD'yi kaldırmak için LAB-GOP-01'in Temizlik bölümünü uygulayın.

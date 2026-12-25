@@ -12,7 +12,7 @@ spec:
     targetRevision: main
     path: gitops
     directory:
-      include: 'app-*.yaml'
+      include: '{app-staging,app-production}.yaml'
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd

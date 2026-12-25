@@ -98,6 +98,8 @@ Argo CD kendinden imzalı sertifika kullanır; IP adresinde çıkan tarayıcı u
 
 Girişten sonra **Applications** sayfası boş açılır; ilk uygulamayı LAB-GOP-02'de tanımlayacaksınız.
 
+![Boş Applications sayfası](images/02-bos-applications.png)
+
 <details>
 <summary><strong>İsteğe bağlı: Kurulumu tek betikle yapmak</strong></summary>
 

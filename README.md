@@ -74,6 +74,8 @@ chmod +x scripts/setup-argocd.sh
 ```
 
 ### 3. GitOps Uygulamalarını Yayına Alma
+Production ortamı Ingress kullanır; önce LAB-GOP-02'nin 3. adımındaki Traefik'i kurun.
+
 ```bash
 kubectl apply -f gitops/namespace.yaml
 kubectl apply -f gitops/app-staging.yaml
