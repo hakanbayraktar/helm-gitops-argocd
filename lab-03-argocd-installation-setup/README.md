@@ -89,7 +89,7 @@ echo "https://$(curl -s ifconfig.me):18082"
 Sunucunuzda Nginx ve `argocd` alan adı hazırsa:
 
 ```bash
-echo "https://$(hostname)-argocd.devopsatolyesi.com"
+echo "https://$(hostname -s)-argocd.devopsatolyesi.com"
 ```
 
 Argo CD kendinden imzalı sertifika kullanır; IP adresinde çıkan tarayıcı uyarısını geçin. Kullanıcı adına `admin`, parolaya 3. adımdaki değeri yazın (1), **SIGN IN** düğmesine basın (2).

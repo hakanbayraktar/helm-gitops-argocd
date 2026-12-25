@@ -6,7 +6,7 @@
 
 ## Amaç
 - Helm şablonlarının sentaks ve mantıksal kurallarını `helm lint` aracıyla statik analize tabi tutmak.
-- Kubernetes API doğrulamasını `--dry-run --debug` ile gerçekleştirmek.
+- Kubernetes API doğrulamasını `--dry-run=server` ile gerçekleştirmek.
 - Paketi sıkıştırılmış arşiv formatında (`.tgz`) paketlemek (`helm package`).
 - Semantik sürümleme (`Semantic Versioning - SemVer`) kurallarını chart geliştirme sürecine entegre etmek.
 
@@ -23,6 +23,12 @@
 ```
 
 ## Adım Adım Uygulama Rehberi
+
+Komutlar repo kök dizininde çalıştırılır:
+
+```bash
+cd ~/helm-gitops-argocd
+```
 
 ### 1. Statik Kod Analizi ve Kuralların Doğrulanması
 Geliştirilen paketin kurallara uygunluğunu kontrol edin:
@@ -44,7 +50,7 @@ helm lint charts/web-ecommerce -f charts/web-ecommerce/values-production.yaml
 Küme bağlantınız aktifken manifestoların API şemasına uygunluğunu simüle edin:
 
 ```bash
-helm install dryrun-test charts/web-ecommerce --dry-run --namespace default
+helm install dryrun-test charts/web-ecommerce --dry-run=server --namespace default
 ```
 
 Bu işlem kümeye hiçbir kaynak yazmadan Kubernetes API sunucusuna doğrulama isteği gönderir.
@@ -68,3 +74,11 @@ tar -ztvf dist/web-ecommerce-1.0.0.tgz
 1. `helm lint` komutunun `0 chart(s) failed` ile başarıyla sonuçlanması.
 2. `dist/` dizini altında `web-ecommerce-1.0.0.tgz` dosyasının oluşması.
 3. `tar -ztvf` komutunun paket içerisindeki `Chart.yaml`, `values.yaml` ve şablon dosyalarını eksiksiz listelemesi.
+
+## Temizlik
+
+Paket dizinini silin:
+
+```bash
+rm -rf dist
+```

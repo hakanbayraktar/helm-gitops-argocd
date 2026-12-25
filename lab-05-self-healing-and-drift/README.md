@@ -29,6 +29,12 @@
 
 ## Adım Adım Uygulama Rehberi
 
+Komutlar repo kök dizininde çalıştırılır:
+
+```bash
+cd ~/helm-gitops-argocd
+```
+
 ### 1. Mevcut Durumun Tespiti
 Staging ortamındaki pod sayısını kontrol edin:
 
@@ -73,3 +79,17 @@ Durumu gerçekten 2 replikaya çıkarmak istiyorsanız yapılması gereken doğr
 ## Doğal Doğrulama ve Beklenen Sonuç
 1. `kubectl scale --replicas=5` yapıldıktan kısa bir süre sonra Deployment'ın kendiliğinden `1` replikaya düştüğünün görülmesi.
 2. Argo CD loglarında veya etkinliklerinde otomatik geri döndürme (`reconciliation`) kaydının oluşması.
+
+## Temizlik
+
+Application'ları ve namespace'leri kaldırın:
+
+```bash
+kubectl delete -f gitops/app-staging.yaml -f gitops/app-production.yaml
+```
+
+```bash
+kubectl delete -f gitops/namespace.yaml
+```
+
+Argo CD'yi kaldırmak için LAB-GOP-01'in Temizlik bölümünü uygulayın.

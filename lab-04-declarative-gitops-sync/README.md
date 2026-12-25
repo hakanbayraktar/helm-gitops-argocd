@@ -11,12 +11,12 @@
 
 ## Ön Koşullar
 - LAB-GOP-01 (Argo CD kurulumu) tamamlanmış olmalıdır.
-- GitLab reposu (`helm-gitops-argocd`) erişilebilir olmalıdır.
+- GitHub reposu (`helm-gitops-argocd`) erişilebilir olmalıdır.
 
 ## Mimari ve Çalışma Modeli
 
 ```text
-[ GitLab Deposu ]
+[ GitHub Deposu ]
   ├── charts/web-ecommerce/
   └── gitops/
         ├── app-staging.yaml    ──> [ Argo CD ] ──> [ staging namespace ] (1 Replika)
@@ -24,6 +24,12 @@
 ```
 
 ## Adım Adım Uygulama Rehberi
+
+Komutlar repo kök dizininde çalıştırılır:
+
+```bash
+cd ~/helm-gitops-argocd
+```
 
 ### 1. Hedef Ortamların (Namespaces) Hazırlanması
 Hedef namespace manifestosunu uygulayın:
@@ -93,3 +99,17 @@ kubectl get pods,svc,ingress -n production
 1. `kubectl get applications.argoproj.io -n argocd` komutunda her iki uygulamanın `SYNC STATUS: Synced` ve `HEALTH STATUS: Healthy` olduğunu görmek.
 2. `staging` namespace'inde 1 podun `Running` olması.
 3. `production` namespace'inde 3 podun `Running` olması ve `ingress` tanımının bulunması.
+
+## Temizlik
+
+LAB-GOP-03 aynı uygulamaları kullanır; devam edecekseniz silmeyin. Silmek için Application'ları ve namespace'leri kaldırın:
+
+```bash
+kubectl delete -f gitops/app-staging.yaml -f gitops/app-production.yaml
+```
+
+```bash
+kubectl delete -f gitops/namespace.yaml
+```
+
+Argo CD'yi kaldırmak için LAB-GOP-01'in Temizlik bölümünü uygulayın.

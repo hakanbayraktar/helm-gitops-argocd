@@ -24,6 +24,12 @@
 
 ## Adım Adım Uygulama Rehberi
 
+Komutlar repo kök dizininde çalıştırılır:
+
+```bash
+cd ~/helm-gitops-argocd
+```
+
 ### 1. Helm Chart Dizin Ağacının İncelenmesi
 Proje kök dizininde yer alan `charts/web-ecommerce` yapısını inceleyin:
 
